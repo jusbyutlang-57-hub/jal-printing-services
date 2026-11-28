@@ -31,48 +31,7 @@ route();
 
 function v(id){return document.getElementById(id).value.trim()}
 
-/* ---------- QUOTE FORM (old page, only runs if it exists) ---------- */
-var fi=document.getElementById("f");
-var text="";
-function copy(){try{navigator.clipboard.writeText(text)}catch(err){}}
-if(fi && document.getElementById("qf")){
-  fi.addEventListener("change",function(){
-    document.getElementById("fn").textContent=fi.files[0]?"Selected: "+fi.files[0].name+". Attach it in Messenger on the next step.":"PDF, JPG, PNG, AI, PSD or CDR. You will attach this file in Messenger on the next step.";
-  });
-  document.getElementById("qf").addEventListener("submit",function(e){
-    e.preventDefault();
-    var ok=true;
-    document.getElementById("en").textContent=v("n")?"":(ok=false,"Enter your name.");
-    document.getElementById("ep").textContent=/\d{7,}/.test(v("p").replace(/\D/g,""))?"":(ok=false,"Enter a valid mobile number.");
-    if(!ok)return;
-    text="QUOTE REQUEST - JAL Printing Services\n"+
-     "Name: "+v("n")+"\nMobile: "+v("p")+"\nService: "+v("s")+
-     "\nQuantity: "+(v("q")||"-")+"\nSize: "+(v("z")||"-")+"\nNeeded by: "+(v("d")||"-")+
-     "\nDetails: "+(v("m")||"-")+"\nArtwork file: "+(fi.files[0]?fi.files[0].name+" (attached in chat)":"none");
-    document.getElementById("sum").textContent=text;
-    var box=document.getElementById("ok");box.classList.add("show");box.focus();
-    copy();
-  });
-  document.getElementById("cp").addEventListener("click",function(){copy();this.textContent="Copied"});
-}
-
-var text="";
-function copy(){try{navigator.clipboard.writeText(text)}catch(err){}}
-document.getElementById("qf").addEventListener("submit",function(e){
-  e.preventDefault();
-  var ok=true;
-  document.getElementById("en").textContent=v("n")?"":(ok=false,"Enter your name.");
-  document.getElementById("ep").textContent=/\d{7,}/.test(v("p").replace(/\D/g,""))?"":(ok=false,"Enter a valid mobile number.");
-  if(!ok)return;
-  text="QUOTE REQUEST - JAL Printing Services\n"+
-   "Name: "+v("n")+"\nMobile: "+v("p")+"\nService: "+v("s")+
-   "\nQuantity: "+(v("q")||"-")+"\nSize: "+(v("z")||"-")+"\nNeeded by: "+(v("d")||"-")+
-   "\nDetails: "+(v("m")||"-")+"\nArtwork file: "+(fi.files[0]?fi.files[0].name+" (attached in chat)":"none");
-  document.getElementById("sum").textContent=text;
-  var box=document.getElementById("ok");box.classList.add("show");box.focus();
-  copy();
-});
-document.getElementById("cp").addEventListener("click",function(){copy();this.textContent="Copied"});
+/* (Old Quote form code removed: that page no longer exists in index.html) */
 
 /* ---------- FEEDBACK FORM (sends to Google Form) ---------- */
 var rt="";
@@ -81,10 +40,11 @@ function showReviewResult(sent){
   document.getElementById("rtext").textContent=sent
     ?"We received your review. You can also send a copy by Messenger or email if you like."
     :"Please send it to us on Messenger or by email using the buttons below. Your review is copied, so you can paste it.";
-  var box=document.getElementById("rok");box.classList.add("show");box.focus();
+  var box=document.getElementById("rok");box.classList.remove("hidden");box.classList.add("show");box.focus();
 }
 
-document.getElementById("rf").addEventListener("submit",function(e){
+var rfForm=document.getElementById("rf");
+if(rfForm)rfForm.addEventListener("submit",function(e){
   e.preventDefault();
   var form=this;
   var rate=document.querySelector('input[name="rate"]:checked');
@@ -140,6 +100,8 @@ function parseCSV(t){
   return rows;
 }
 
+var NO_REVIEWS_HTML='<p class="text-sm text-slate-600 bg-slate-50 p-5 rounded-xl border border-slate-300">No reviews yet. Be the first to share your experience.</p>';
+
 function loadReviews(){
   var list=document.getElementById("reviewList");
   if(!list||REVIEWS_CSV.indexOf("PASTE_")===0||REVIEWS_CSV.indexOf("/edit")>-1)return;
@@ -155,21 +117,26 @@ function loadReviews(){
       list.innerHTML="";
       rows.slice(1).reverse().forEach(function(r){
         if(iA>-1&&(r[iA]||"").trim().toLowerCase()!=="yes")return;
-        if(iC<0||!r[iC])return;
+        if(iC<0||!r[iC]||!r[iC].trim())return;
         var n=Math.max(1,Math.min(5,parseInt(r[iR],10)||5));
-        var card=document.createElement("div");card.className="card";
-        var st=document.createElement("p");st.className="stars";
+        var card=document.createElement("div");
+        card.className="bg-slate-50 p-5 rounded-xl border border-slate-300 shadow-sm";
+        var st=document.createElement("p");
+        st.className="text-amber-500 text-lg tracking-wider mb-1";
         st.textContent="★".repeat(n)+"☆".repeat(5-n);
         st.setAttribute("aria-label",n+" out of 5 stars");
-        var cm=document.createElement("p");cm.textContent=r[iC];
-        var who=document.createElement("p");who.className="who";
-        who.textContent=(r[iN]||"Anonymous")+(r[iS]?" · "+r[iS]:"");
+        var cm=document.createElement("p");
+        cm.className="text-sm text-slate-700";
+        cm.textContent=r[iC].trim();
+        var who=document.createElement("p");
+        who.className="text-xs font-bold text-navy mt-2";
+        who.textContent=((r[iN]||"").trim()||"Anonymous")+(r[iS]&&r[iS].trim()?" · "+r[iS].trim():"");
         card.appendChild(st);card.appendChild(cm);card.appendChild(who);
         list.appendChild(card);shown++;
       });
-      if(!shown)list.innerHTML='<p class="note">No reviews yet. Be the first to share your experience.</p>';
+      if(!shown)list.innerHTML=NO_REVIEWS_HTML;
     })
-    .catch(function(){});
+    .catch(function(err){console.log("Reviews error:",err)});
 }
 loadReviews();
 
