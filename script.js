@@ -31,7 +31,7 @@ route();
 
 function v(id){return document.getElementById(id).value.trim()}
 
-/* ---------- QUOTE FORM ---------- */
+/* ---------- QUOTE FORM (old page, only runs if it exists) ---------- */
 var fi=document.getElementById("f");
 var text="";
 function copy(){try{navigator.clipboard.writeText(text)}catch(err){}}
@@ -40,7 +40,18 @@ if(fi && document.getElementById("qf")){
     document.getElementById("fn").textContent=fi.files[0]?"Selected: "+fi.files[0].name+". Attach it in Messenger on the next step.":"PDF, JPG, PNG, AI, PSD or CDR. You will attach this file in Messenger on the next step.";
   });
   document.getElementById("qf").addEventListener("submit",function(e){
-    /* ...keep your existing submit code exactly as it is... */
+    e.preventDefault();
+    var ok=true;
+    document.getElementById("en").textContent=v("n")?"":(ok=false,"Enter your name.");
+    document.getElementById("ep").textContent=/\d{7,}/.test(v("p").replace(/\D/g,""))?"":(ok=false,"Enter a valid mobile number.");
+    if(!ok)return;
+    text="QUOTE REQUEST - JAL Printing Services\n"+
+     "Name: "+v("n")+"\nMobile: "+v("p")+"\nService: "+v("s")+
+     "\nQuantity: "+(v("q")||"-")+"\nSize: "+(v("z")||"-")+"\nNeeded by: "+(v("d")||"-")+
+     "\nDetails: "+(v("m")||"-")+"\nArtwork file: "+(fi.files[0]?fi.files[0].name+" (attached in chat)":"none");
+    document.getElementById("sum").textContent=text;
+    var box=document.getElementById("ok");box.classList.add("show");box.focus();
+    copy();
   });
   document.getElementById("cp").addEventListener("click",function(){copy();this.textContent="Copied"});
 }
