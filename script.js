@@ -17,7 +17,7 @@ function route(){
   active.scrollIntoView({inline:"center",block:"nearest",behavior:"auto"});
   }
   var h=(location.hash||"#home").slice(1); if(pages.indexOf(h)<0)h="home";
-  pages.forEach(function(p){document.getElementById(p).classList.toggle("on",p===h)});
+  pages.forEach(function(p){var el=document.getElementById(p); if(el)el.classList.toggle("on",p===h)});
   document.querySelectorAll("nav a").forEach(function(a){
     if(a.dataset.p===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
@@ -33,9 +33,17 @@ function v(id){return document.getElementById(id).value.trim()}
 
 /* ---------- QUOTE FORM ---------- */
 var fi=document.getElementById("f");
-fi.addEventListener("change",function(){
-  document.getElementById("fn").textContent=fi.files[0]?"Selected: "+fi.files[0].name+". Attach it in Messenger on the next step.":"PDF, JPG, PNG, AI, PSD or CDR. You will attach this file in Messenger on the next step.";
-});
+var text="";
+function copy(){try{navigator.clipboard.writeText(text)}catch(err){}}
+if(fi && document.getElementById("qf")){
+  fi.addEventListener("change",function(){
+    document.getElementById("fn").textContent=fi.files[0]?"Selected: "+fi.files[0].name+". Attach it in Messenger on the next step.":"PDF, JPG, PNG, AI, PSD or CDR. You will attach this file in Messenger on the next step.";
+  });
+  document.getElementById("qf").addEventListener("submit",function(e){
+    /* ...keep your existing submit code exactly as it is... */
+  });
+  document.getElementById("cp").addEventListener("click",function(){copy();this.textContent="Copied"});
+}
 
 var text="";
 function copy(){try{navigator.clipboard.writeText(text)}catch(err){}}
