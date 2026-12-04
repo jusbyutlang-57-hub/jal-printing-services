@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | JAL Printing Services</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        colors: {
+          jal: {
+            orange: '#F6931E',
+            orangeHover: '#E07D0B',
+            orangeLight: '#FFF7ED',
+            indigo: '#1B0D6F',
+            indigoDark: '#12084F',
+            indigoLight: '#EEF2FF',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  /* Brand Background & Subtle Print-Shop Grid Texture */
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F5F9;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(246, 147, 30, 0.14) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(27, 13, 111, 0.10) 0px, transparent 50%),
+      radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+  }
+
+  /* Login Box Brand Header Accent & Monogram Badge */
+  #loginBox {
+    position: relative;
+    overflow: hidden;
+    border-top: 6px solid #F6931E;
+    box-shadow: 0 25px 50px -12px rgba(27, 13, 111, 0.18);
+  }
+  #loginBox::before {
+    content: "JAL";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 0.5rem auto;
+    border-radius: 9999px;
+    background: #F6931E;
+    color: #1B0D6F;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.04em;
+    box-shadow: 0 8px 20px rgba(246, 147, 30, 0.4), inset 0 0 0 3px #1B0D6F;
+  }
+  #loginBox h1 {
+    text-align: center;
+    color: #1B0D6F;
+    letter-spacing: -0.02em;
+  }
+  #loginBox h1::after {
+    content: "JAL PRINTING SERVICES";
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #D97706;
+    margin-top: 0.35rem;
+  }
+
+  /* Smooth Inputs & Focus Rings */
+  input {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  input:focus {
+    outline: none;
+    border-color: #1B0D6F !important;
+    box-shadow: 0 0 0 3px rgba(246, 147, 30, 0.35);
+  }
+
+  /* Primary Button Polish */
+  button {
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+  button:hover {
+    transform: translateY(-1px);
+  }
+  button:active {
+    transform: translateY(0px) scale(0.98);
+  }
+
+  /* Dashboard Top Header Bar Styling */
+  #app > div:first-child {
+    background: linear-gradient(135deg, #1B0D6F 0%, #12084F 100%);
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+    border-bottom: 4px solid #F6931E;
+    box-shadow: 0 12px 30px -8px rgba(27, 13, 111, 0.28);
+  }
+  #app > div:first-child h1 {
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    letter-spacing: -0.02em;
+  }
+  #app > div:first-child h1::before {
+    content: "JAL";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background: #F6931E;
+    color: #1B0D6F;
+    font-family: Georgia, serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    box-shadow: inset 0 0 0 2px #1B0D6F;
+    flex-shrink: 0;
+  }
+
+  /* Status Counter Pill (#msg) */
+  #msg {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #1B0D6F;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(27, 13, 111, 0.12);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  #msg:empty {
+    display: none;
+  }
+
+  /* Queue Ticket Cards (#items > div) */
+  #items > div {
+    border: 1px solid rgba(27, 13, 111, 0.09);
+    border-left: 5px solid #F6931E;
+    box-shadow: 0 4px 16px -2px rgba(27, 13, 111, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  #items > div:hover {
+    transform: translateY(-2px);
+    border-left-color: #1B0D6F;
+    box-shadow: 0 12px 24px -6px rgba(27, 13, 111, 0.12);
+  }
+
+  /* Queue Number Ticket Styling */
+  #items > div span.text-xl {
+    font-family: 'JetBrains Mono', monospace;
+    color: #1B0D6F;
+    background: #FFF7ED;
+    border: 1px solid rgba(246, 147, 30, 0.4);
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.5rem;
+  }
+
+  /* Service Tag Badge */
+  #items > div span.text-xs.text-slate-500 {
+    background: #EEF2FF;
+    color: #1B0D6F;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Active Status Button Override to Brand Indigo */
+  #items button[data-st].bg-slate-900 {
+    background-color: #1B0D6F !important;
+    border-color: #1B0D6F !important;
+    box-shadow: 0 4px 10px rgba(27, 13, 111, 0.25);
+  }
+  #items button[data-st]:not(.bg-slate-900):hover {
+    background-color: #FFF7ED;
+    border-color: #F6931E;
+    color: #1B0D6F;
+  }
+
+  /* Download File Button Brand Accent */
+  #items button[data-dl] {
+    background-color: #F6931E !important;
+    color: #1B0D6F !important;
+    font-weight: 800;
+    margin-left: auto;
+    box-shadow: 0 4px 12px rgba(246, 147, 30, 0.3);
+  }
+  #items button[data-dl]:hover {
+    background-color: #E07D0B !important;
+    color: #FFFFFF !important;
+  }
+</style>
+</head>
+<body class="text-slate-800 min-h-screen antialiased selection:bg-jal-orange selection:text-jal-indigo">
+
+<!-- LOGIN -->
+<div id="loginBox" class="max-w-sm mx-auto mt-24 bg-white p-8 rounded-2xl shadow-xl space-y-4">
+  <h1 class="text-2xl font-extrabold text-jal-indigo">Admin Login</h1>
+  <input id="em" type="email" placeholder="Email" autocomplete="username" class="w-full border border-slate-300 bg-slate-50/70 rounded-xl px-4 py-3 text-sm font-medium">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password" class="w-full border border-slate-300 bg-slate-50/70 rounded-xl px-4 py-3 text-sm font-medium">
+  <p id="lerr" class="text-sm font-semibold text-red-600 text-center"></p>
+  <button id="loginBtn" class="w-full bg-jal-indigo hover:bg-jal-indigoDark text-white font-bold py-3 rounded-xl shadow-lg shadow-jal-indigo/25">Log in</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="app" class="hidden max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-xl sm:text-2xl font-extrabold">Thesis Format & Style Queue Admin</h1>
+    <div class="flex flex-wrap gap-2">
+      <button id="refresh" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm">Refresh</button>
+      <button id="archDone" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md">Archive Done</button>
+      <button id="clearAll" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md">Clear Whole List</button>
+      <button id="logout" class="bg-jal-orange hover:bg-jal-orangeHover text-jal-indigo text-sm font-extrabold px-4 py-2 rounded-xl shadow-md">Log out</button>
+    </div>
+  </div>
+  <p id="msg" class="text-sm"></p>
+  <div id="items" class="space-y-3.5"></div>
+</div>
+
+<script>
+const db = supabase.createClient('https://gqdnxuvswmtoyytkugud.supabase.co', 'sb_publishable_wLUm0i4yIfLskIQd55jveg_hKMThI5p');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LABEL = { pending: 'Pending', in_progress: 'In Progress', done: 'Done' };
+const COLOR = { pending: 'bg-amber-500', in_progress: 'bg-sky-600', done: 'bg-emerald-600' };
+let rows = [];
+
+async function show(session) {
+  $('loginBox').classList.toggle('hidden', !!session);
+  $('app').classList.toggle('hidden', !session);
+  if (session) load();
+}
+
+$('loginBtn').onclick = async () => {
+  $('lerr').textContent = '';
+  const { error } = await db.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  if (error) $('lerr').textContent = 'Wrong email or password.';
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+$('logout').onclick = () => db.auth.signOut();
+db.auth.onAuthStateChange((_e, session) => show(session));
+db.auth.getSession().then(({ data }) => show(data.session));
+
+async function load() {
+  const { data, error } = await db.from('queue')
+    .select('id, queue_no, display_name, service, status, created_at, submissions(full_name, contact, notes, file_path)')
+    .eq('is_archived', false)
+    .order('queue_no', { ascending: true });
+  if (error) { $('msg').textContent = 'Error: ' + error.message; return; }
+  rows = data;
+  const waiting = rows.filter(r => r.status !== 'done').length;
+  $('msg').textContent = rows.length + ' on the list · ' + waiting + ' still waiting';
+  render();
+}
+
+function render() {
+  const box = $('items');
+  box.innerHTML = '';
+  if (!rows.length) { box.innerHTML = '<p class="text-slate-500 font-medium bg-white p-8 rounded-2xl text-center border border-slate-200">The list is empty.</p>'; return; }
+  rows.forEach(r => {
+    const s = (r.submissions && r.submissions[0]) || {};
+    const d = document.createElement('div');
+    d.className = 'bg-white rounded-2xl shadow p-5 space-y-3';
+    d.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><span class="text-xl font-extrabold">#${r.queue_no}</span>
+          <span class="font-bold text-slate-900 ml-2">${esc(s.full_name)}</span>
+          <span class="text-xs text-slate-500 ml-2">${esc(r.service)}</span></div>
+        <span class="text-xs font-bold text-white px-3 py-1 rounded-full shadow-sm ${COLOR[r.status]}">${LABEL[r.status]}</span>
+      </div>
+      <p class="text-sm font-medium text-slate-500">${new Date(r.created_at).toLocaleString('en-PH')}</p>
+      ${s.notes ? `<p class="text-sm bg-amber-50/70 border border-amber-200/70 text-slate-800 rounded-xl p-3">${esc(s.notes)}</p>` : ''}
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        ${Object.keys(LABEL).map(k => `<button data-st="${k}" data-id="${r.id}" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 ${r.status === k ? 'bg-slate-900 text-white' : 'bg-white text-slate-700'}">${LABEL[k]}</button>`).join('')}
+        <button data-dl="${esc(s.file_path)}" class="text-xs font-bold px-4 py-2 rounded-xl bg-sky-600 text-white">⬇ Download file</button>
+      </div>`;
+    box.appendChild(d);
+  });
+}
+
+$('items').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.st) {
+    const { error } = await db.from('queue').update({ status: b.dataset.st }).eq('id', b.dataset.id);
+    if (error) alert(error.message); else load();
+  }
+  if (b.dataset.dl) {
+    const { data, error } = await db.storage.from('thesis-files').createSignedUrl(b.dataset.dl, 60, { download: true });
+    if (error) alert(error.message); else location.href = data.signedUrl;
+  }
+});
+
+async function archive(onlyDone) {
+  if (!confirm(onlyDone ? 'Archive all DONE entries?' : 'Clear the WHOLE public list? Entries are archived, not deleted.')) return;
+  let q = db.from('queue').update({ is_archived: true }).eq('is_archived', false);
+  if (onlyDone) q = q.eq('status', 'done');
+  const { error } = await q;
+  if (error) alert(error.message); else load();
+}
+$('archDone').onclick = () => archive(true);
+$('clearAll').onclick = () => archive(false);
+$('refresh').onclick = load;
+
+db.channel('admin-live').on('postgres_changes', { event: '*', schema: 'public', table: 'queue' }, load).subscribe();
+</script>
+</body>
+</html>
