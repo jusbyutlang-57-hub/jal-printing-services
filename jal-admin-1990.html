@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin | JAL Printing Services</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" href="JAL-PRINTING-SERVICES-LOGO.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://gqdnxuvswmtoyytkugud.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
 
 <script>
   tailwind.config = {
@@ -35,150 +37,79 @@
 </script>
 
 <style>
-  /* Brand Background & Subtle Print-Shop Grid Texture */
   body {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: #F4F5F9;
-    background-image: 
+    background-image:
       radial-gradient(at 0% 0%, rgba(246, 147, 30, 0.14) 0px, transparent 50%),
       radial-gradient(at 100% 0%, rgba(27, 13, 111, 0.10) 0px, transparent 50%),
       radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
     background-size: 100% 100%, 100% 100%, 22px 22px;
   }
 
-  /* Login Box Brand Header Accent & Monogram Badge */
   #loginBox {
     position: relative;
     overflow: hidden;
     border-top: 6px solid #F6931E;
     box-shadow: 0 25px 50px -12px rgba(27, 13, 111, 0.18);
   }
-  #loginBox::before {
-    content: "JAL";
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 0.5rem auto;
-    border-radius: 9999px;
-    background: #F6931E;
-    color: #1B0D6F;
-    font-family: Georgia, serif;
-    font-weight: 900;
-    font-size: 1.35rem;
-    letter-spacing: -0.04em;
-    box-shadow: 0 8px 20px rgba(246, 147, 30, 0.4), inset 0 0 0 3px #1B0D6F;
-  }
-  #loginBox h1 {
-    text-align: center;
-    color: #1B0D6F;
-    letter-spacing: -0.02em;
-  }
-  #loginBox h1::after {
-    content: "JAL PRINTING SERVICES";
-    display: block;
-    font-size: 0.65rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: #D97706;
-    margin-top: 0.35rem;
-  }
 
-  /* Smooth Inputs & Focus Rings */
-  input {
+  input, select {
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  input:focus {
+  input:focus, select:focus {
     outline: none;
     border-color: #1B0D6F !important;
     box-shadow: 0 0 0 3px rgba(246, 147, 30, 0.35);
   }
 
-  /* Primary Button Polish */
   button {
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
   }
-  button:hover {
+  button:hover:not(:disabled) {
     transform: translateY(-1px);
   }
-  button:active {
+  button:active:not(:disabled) {
     transform: translateY(0px) scale(0.98);
   }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-  /* Dashboard Top Header Bar Styling */
-  #app > div:first-child {
+  .admin-header {
     background: linear-gradient(135deg, #1B0D6F 0%, #12084F 100%);
-    padding: 1.25rem 1.5rem;
-    border-radius: 1.25rem;
     border-bottom: 4px solid #F6931E;
     box-shadow: 0 12px 30px -8px rgba(27, 13, 111, 0.28);
   }
-  #app > div:first-child h1 {
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    letter-spacing: -0.02em;
-  }
-  #app > div:first-child h1::before {
-    content: "JAL";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9999px;
-    background: #F6931E;
-    color: #1B0D6F;
-    font-family: Georgia, serif;
-    font-weight: 900;
-    font-size: 0.85rem;
-    box-shadow: inset 0 0 0 2px #1B0D6F;
-    flex-shrink: 0;
-  }
 
-  /* Status Counter Pill (#msg) */
-  #msg {
-    display: inline-block;
-    background: #FFFFFF;
-    color: #1B0D6F;
-    font-weight: 700;
-    padding: 0.45rem 1rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(27, 13, 111, 0.12);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-  #msg:empty {
-    display: none;
-  }
-
-  /* Queue Ticket Cards (#items > div) */
-  #items > div {
+  .ticket-card {
     border: 1px solid rgba(27, 13, 111, 0.09);
     border-left: 5px solid #F6931E;
     box-shadow: 0 4px 16px -2px rgba(27, 13, 111, 0.06);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
-  #items > div:hover {
+  .ticket-card:hover {
     transform: translateY(-2px);
     border-left-color: #1B0D6F;
     box-shadow: 0 12px 24px -6px rgba(27, 13, 111, 0.12);
   }
+  .ticket-card.is-serving {
+    border-left-color: #0284C7;
+    background: linear-gradient(to right, #F0F9FF 0%, #FFFFFF 35%);
+  }
 
-  /* Queue Number Ticket Styling */
-  #items > div span.text-xl {
+  .q-badge {
     font-family: 'JetBrains Mono', monospace;
     color: #1B0D6F;
     background: #FFF7ED;
-    border: 1px solid rgba(246, 147, 30, 0.4);
-    padding: 0.15rem 0.55rem;
-    border-radius: 0.5rem;
+    border: 1px solid rgba(246, 147, 30, 0.45);
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.55rem;
   }
 
-  /* Service Tag Badge */
-  #items > div span.text-xs.text-slate-500 {
+  .svc-badge {
     background: #EEF2FF;
     color: #1B0D6F;
     font-weight: 700;
@@ -188,27 +119,25 @@
     letter-spacing: 0.04em;
   }
 
-  /* Active Status Button Override to Brand Indigo */
-  #items button[data-st].bg-slate-900 {
+  .st-btn-active {
     background-color: #1B0D6F !important;
     border-color: #1B0D6F !important;
+    color: #FFFFFF !important;
     box-shadow: 0 4px 10px rgba(27, 13, 111, 0.25);
   }
-  #items button[data-st]:not(.bg-slate-900):hover {
+  .st-btn:not(.st-btn-active):hover {
     background-color: #FFF7ED;
     border-color: #F6931E;
     color: #1B0D6F;
   }
 
-  /* Download File Button Brand Accent */
-  #items button[data-dl] {
+  .dl-btn {
     background-color: #F6931E !important;
     color: #1B0D6F !important;
     font-weight: 800;
-    margin-left: auto;
     box-shadow: 0 4px 12px rgba(246, 147, 30, 0.3);
   }
-  #items button[data-dl]:hover {
+  .dl-btn:hover {
     background-color: #E07D0B !important;
     color: #FFFFFF !important;
   }
@@ -217,26 +146,71 @@
 <body class="text-slate-800 min-h-screen antialiased selection:bg-jal-orange selection:text-jal-indigo">
 
 <!-- LOGIN -->
-<div id="loginBox" class="max-w-sm mx-auto mt-24 bg-white p-8 rounded-2xl shadow-xl space-y-4">
-  <h1 class="text-2xl font-extrabold text-jal-indigo">Admin Login</h1>
+<div id="loginBox" class="max-w-sm mx-auto mt-20 bg-white p-8 rounded-2xl shadow-xl space-y-4">
+  <div class="flex flex-col items-center text-center">
+    <img src="JAL-PRINTING-SERVICES-LOGO.png" alt="JAL Printing Services Logo" class="w-20 h-20 object-contain rounded-2xl bg-jal-indigo/5 p-1.5 border border-jal-indigo/15 shadow-sm mb-2">
+    <h1 class="text-2xl font-extrabold text-jal-indigo tracking-tight">ADMIN LOGIN</h1>
+    <span class="text-[11px] font-extrabold tracking-widest text-amber-600 uppercase mt-0.5">JAL Printing Services</span>
+  </div>
   <input id="em" type="email" placeholder="Email" autocomplete="username" class="w-full border border-slate-300 bg-slate-50/70 rounded-xl px-4 py-3 text-sm font-medium">
   <input id="pw" type="password" placeholder="Password" autocomplete="current-password" class="w-full border border-slate-300 bg-slate-50/70 rounded-xl px-4 py-3 text-sm font-medium">
   <p id="lerr" class="text-sm font-semibold text-red-600 text-center"></p>
-  <button id="loginBtn" class="w-full bg-jal-indigo hover:bg-jal-indigoDark text-white font-bold py-3 rounded-xl shadow-lg shadow-jal-indigo/25">Log in</button>
+  <button id="loginBtn" class="w-full bg-jal-indigo hover:bg-jal-indigoDark text-white font-bold py-3 rounded-xl shadow-lg shadow-jal-indigo/25">LOG IN</button>
 </div>
 
 <!-- DASHBOARD -->
-<div id="app" class="hidden max-w-5xl mx-auto p-4 sm:p-6 space-y-5">
-  <div class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-xl sm:text-2xl font-extrabold">Thesis Format & Style Queue Admin</h1>
-    <div class="flex flex-wrap gap-2">
-      <button id="refresh" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold px-4 py-2 rounded-xl backdrop-blur-sm">Refresh</button>
-      <button id="archDone" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md">Archive Done</button>
-      <button id="clearAll" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md">Clear Whole List</button>
-      <button id="logout" class="bg-jal-orange hover:bg-jal-orangeHover text-jal-indigo text-sm font-extrabold px-4 py-2 rounded-xl shadow-md">Log out</button>
+<div id="app" class="hidden max-w-5xl mx-auto p-4 sm:p-6 space-y-4">
+
+  <!-- TOP HEADER -->
+  <div class="admin-header p-5 sm:px-6 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <img src="JAL-PRINTING-SERVICES-LOGO.png" alt="JAL Printing Services Logo" class="w-12 h-12 rounded-xl object-contain bg-white/10 p-1 border border-white/20 shrink-0 shadow">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Thesis Format &amp; Style Queue</h1>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span id="syncStatus" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>Live Sync
+          </span>
+          <span class="text-white/30 text-xs">•</span>
+          <span class="text-xs text-slate-300">Admin Console</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="serveNextBtn" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold px-4 py-2 rounded-xl shadow-md">▶ Serve Next</button>
+      <button id="soundToggle" title="Toggle new submission chime" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold px-3.5 py-2 rounded-xl backdrop-blur-sm">🔔 Sound: ON</button>
+      <button id="refresh" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold px-3.5 py-2 rounded-xl backdrop-blur-sm">Refresh</button>
+      <button id="archDone" class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold px-3.5 py-2 rounded-xl shadow-md">Archive Done</button>
+      <button id="clearAll" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold px-3.5 py-2 rounded-xl shadow-md">Clear List</button>
+      <button id="logout" class="bg-jal-orange hover:bg-jal-orangeHover text-jal-indigo text-sm font-extrabold px-3.5 py-2 rounded-xl shadow-md">Log out</button>
     </div>
   </div>
-  <p id="msg" class="text-sm"></p>
+
+  <!-- NEW SUBMISSION TOAST BANNER -->
+  <div id="newAlert" class="hidden bg-amber-50 border-2 border-jal-orange text-jal-indigo px-4 py-3 rounded-2xl shadow-md flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 text-sm font-bold">
+      <span class="text-lg">🆕</span>
+      <span id="newAlertText">New thesis submission received!</span>
+    </div>
+    <button id="dismissAlert" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-jal-orange/20 hover:bg-jal-orange/30 text-jal-indigo">Dismiss</button>
+  </div>
+
+  <!-- FILTER TABS & SEARCH BAR -->
+  <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-1.5" id="filterTabs">
+      <button data-filter="all" class="filter-btn bg-jal-indigo text-white text-xs font-bold px-3.5 py-2 rounded-xl">All (<span id="cntAll">0</span>)</button>
+      <button data-filter="pending" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">Pending (<span id="cntPending">0</span>)</button>
+      <button data-filter="in_progress" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">In Progress (<span id="cntProgress">0</span>)</button>
+      <button data-filter="done" class="filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl">Done (<span id="cntDone">0</span>)</button>
+    </div>
+
+    <div class="relative sm:w-64">
+      <input id="searchBox" type="search" placeholder="Search # or student name..." class="w-full border border-slate-300 bg-slate-50 rounded-xl pl-3.5 pr-8 py-2 text-xs font-medium">
+    </div>
+  </div>
+
+  <p id="msg" class="text-xs font-semibold text-slate-500 px-1"></p>
   <div id="items" class="space-y-3.5"></div>
 </div>
 
@@ -246,15 +220,77 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LABEL = { pending: 'Pending', in_progress: 'In Progress', done: 'Done' };
 const COLOR = { pending: 'bg-amber-500', in_progress: 'bg-sky-600', done: 'bg-emerald-600' };
-let rows = [];
+const ADMIN_CACHE_KEY = 'jal_admin_queue_v1';
 
+let rows = [];
+let activeFilter = 'all';
+let searchQuery = '';
+let soundEnabled = localStorage.getItem('jal_admin_sound') !== 'off';
+let audioCtx = null;
+
+/* ---------- Sound Alert (Web Audio API Chime) ---------- */
+function unlockAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    unlockAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [587.33, 880].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.48);
+    });
+  } catch (_) {}
+}
+
+function updateSoundBtn() {
+  $('soundToggle').textContent = soundEnabled ? '🔔 Sound: ON' : '🔕 Sound: OFF';
+}
+updateSoundBtn();
+
+$('soundToggle').onclick = () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem('jal_admin_sound', soundEnabled ? 'on' : 'off');
+  updateSoundBtn();
+  if (soundEnabled) playChime();
+};
+
+/* ---------- Auth ---------- */
 async function show(session) {
   $('loginBox').classList.toggle('hidden', !!session);
   $('app').classList.toggle('hidden', !session);
-  if (session) load();
+  if (session) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(ADMIN_CACHE_KEY) || 'null');
+      if (Array.isArray(cached) && cached.length && !rows.length) {
+        rows = cached;
+        updateStatsAndRender();
+      }
+    } catch (_) {}
+    load();
+  }
 }
 
 $('loginBtn').onclick = async () => {
+  unlockAudio();
   $('lerr').textContent = '';
   const { error } = await db.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
   if (error) $('lerr').textContent = 'Wrong email or password.';
@@ -264,55 +300,227 @@ $('logout').onclick = () => db.auth.signOut();
 db.auth.onAuthStateChange((_e, session) => show(session));
 db.auth.getSession().then(({ data }) => show(data.session));
 
+/* ---------- Sync Status Indicator ---------- */
+function setSyncBadge(state) {
+  const el = $('syncStatus');
+  if (!el) return;
+  if (state === 'live') {
+    el.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300';
+    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>Live Sync';
+  } else if (state === 'syncing') {
+    el.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300';
+    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>Syncing...';
+  } else {
+    el.className = 'inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300';
+    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span>Slow Connection (Cached)';
+  }
+}
+
+/* ---------- Data Loading with Timeout ---------- */
 async function load() {
-  const { data, error } = await db.from('queue')
-    .select('id, queue_no, display_name, service, status, created_at, submissions(full_name, contact, notes, file_path)')
-    .eq('is_archived', false)
-    .order('queue_no', { ascending: true });
-  if (error) { $('msg').textContent = 'Error: ' + error.message; return; }
-  rows = data;
-  const waiting = rows.filter(r => r.status !== 'done').length;
-  $('msg').textContent = rows.length + ' on the list · ' + waiting + ' still waiting';
+  setSyncBadge('syncing');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+
+  try {
+    let query = db.from('queue')
+      .select('id, queue_no, display_name, service, status, created_at, submissions(full_name, contact, notes, file_path)')
+      .eq('is_archived', false)
+      .order('queue_no', { ascending: true });
+
+    if (typeof query.abortSignal === 'function') {
+      query = query.abortSignal(controller.signal);
+    }
+
+    const { data, error } = await query;
+    clearTimeout(timer);
+
+    if (error) {
+      $('msg').textContent = 'Error: ' + error.message;
+      setSyncBadge('offline');
+      return;
+    }
+
+    rows = data || [];
+    try { localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify(rows)); } catch (_) {}
+    setSyncBadge('live');
+    updateStatsAndRender();
+  } catch (err) {
+    clearTimeout(timer);
+    setSyncBadge('offline');
+    $('msg').textContent = 'Connection is slow — showing last saved list.';
+  }
+}
+
+function extractFileName(filePath) {
+  if (!filePath) return '';
+  const parts = String(filePath).split('/');
+  return parts[parts.length - 1] || filePath;
+}
+
+function updateStatsAndRender() {
+  const pendingCount = rows.filter(r => r.status === 'pending').length;
+  const progressCount = rows.filter(r => r.status === 'in_progress').length;
+  const doneCount = rows.filter(r => r.status === 'done').length;
+  const waiting = pendingCount + progressCount;
+
+  $('cntAll').textContent = rows.length;
+  $('cntPending').textContent = pendingCount;
+  $('cntProgress').textContent = progressCount;
+  $('cntDone').textContent = doneCount;
+
+  const nextPending = rows.find(r => r.status === 'pending');
+  const serveBtn = $('serveNextBtn');
+  if (nextPending) {
+    serveBtn.disabled = false;
+    serveBtn.textContent = `▶ Serve Next (#${nextPending.queue_no})`;
+  } else {
+    serveBtn.disabled = true;
+    serveBtn.textContent = '▶ Queue Caught Up';
+  }
+
+  $('msg').textContent = `${rows.length} total active · ${waiting} waiting · Updated ${new Date().toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' })}`;
   render();
 }
 
 function render() {
   const box = $('items');
   box.innerHTML = '';
-  if (!rows.length) { box.innerHTML = '<p class="text-slate-500 font-medium bg-white p-8 rounded-2xl text-center border border-slate-200">The list is empty.</p>'; return; }
-  rows.forEach(r => {
+
+  const filtered = rows.filter(r => {
+    if (activeFilter !== 'all' && r.status !== activeFilter) return false;
+    if (searchQuery) {
+      const s = (r.submissions && r.submissions[0]) || {};
+      const hay = `#${r.queue_no} ${s.full_name || ''} ${r.display_name || ''} ${r.service || ''} ${s.notes || ''}`.toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    box.innerHTML = `<p class="text-slate-500 font-medium bg-white p-8 rounded-2xl text-center border border-slate-200">${rows.length ? 'No matching entries for this filter.' : 'The list is empty.'}</p>`;
+    return;
+  }
+
+  filtered.forEach(r => {
     const s = (r.submissions && r.submissions[0]) || {};
+    const fileName = extractFileName(s.file_path);
     const d = document.createElement('div');
-    d.className = 'bg-white rounded-2xl shadow p-5 space-y-3';
+    d.className = `ticket-card bg-white rounded-2xl p-5 space-y-3 ${r.status === 'in_progress' ? 'is-serving' : ''}`;
     d.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div><span class="text-xl font-extrabold">#${r.queue_no}</span>
-          <span class="font-bold text-slate-900 ml-2">${esc(s.full_name)}</span>
-          <span class="text-xs text-slate-500 ml-2">${esc(r.service)}</span></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="q-badge text-lg sm:text-xl font-extrabold">#${r.queue_no}</span>
+          <span class="font-bold text-slate-900 text-base">${esc(s.full_name || r.display_name)}</span>
+          <span class="svc-badge text-[11px]">${esc(r.service)}</span>
+        </div>
         <span class="text-xs font-bold text-white px-3 py-1 rounded-full shadow-sm ${COLOR[r.status]}">${LABEL[r.status]}</span>
       </div>
-      <p class="text-sm font-medium text-slate-500">${new Date(r.created_at).toLocaleString('en-PH')}</p>
-      ${s.notes ? `<p class="text-sm bg-amber-50/70 border border-amber-200/70 text-slate-800 rounded-xl p-3">${esc(s.notes)}</p>` : ''}
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        ${Object.keys(LABEL).map(k => `<button data-st="${k}" data-id="${r.id}" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 ${r.status === k ? 'bg-slate-900 text-white' : 'bg-white text-slate-700'}">${LABEL[k]}</button>`).join('')}
-        <button data-dl="${esc(s.file_path)}" class="text-xs font-bold px-4 py-2 rounded-xl bg-sky-600 text-white">⬇ Download file</button>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
+        <span>🕒 ${new Date(r.created_at).toLocaleString('en-PH')}</span>
+        ${fileName ? `<span class="text-slate-700 font-semibold">📄 ${esc(fileName)}</span>` : ''}
+        ${s.contact ? `<span>📞 ${esc(s.contact)}</span>` : ''}
+      </div>
+
+      ${s.notes ? `<p class="text-sm bg-amber-50/80 border border-amber-200/80 text-slate-800 rounded-xl p-3">${esc(s.notes)}</p>` : ''}
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          ${Object.keys(LABEL).map(k => `<button data-st="${k}" data-id="${r.id}" class="st-btn text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 ${r.status === k ? 'st-btn-active' : 'bg-white text-slate-700'}">${LABEL[k]}</button>`).join('')}
+          ${r.status === 'done' ? `<button data-arch="${r.id}" class="text-xs font-bold px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800">✓ Archive</button>` : ''}
+        </div>
+        <button data-dl="${esc(s.file_path)}" class="dl-btn text-xs font-bold px-4 py-2 rounded-xl">⬇ Download file</button>
       </div>`;
     box.appendChild(d);
   });
 }
 
+/* ---------- Filter & Search Events ---------- */
+$('filterTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-filter]');
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const isSelected = b.dataset.filter === activeFilter;
+    b.className = isSelected
+      ? 'filter-btn bg-jal-indigo text-white text-xs font-bold px-3.5 py-2 rounded-xl'
+      : 'filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl';
+  });
+  render();
+});
+
+$('searchBox').addEventListener('input', (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  render();
+});
+
+/* ---------- Card Actions (Optimistic Status, Single Archive, Download) ---------- */
 $('items').addEventListener('click', async (e) => {
-  const b = e.target.closest('button'); if (!b) return;
+  unlockAudio();
+  const b = e.target.closest('button');
+  if (!b) return;
+
   if (b.dataset.st) {
-    const { error } = await db.from('queue').update({ status: b.dataset.st }).eq('id', b.dataset.id);
-    if (error) alert(error.message); else load();
+    const id = b.dataset.id;
+    const nextStatus = b.dataset.st;
+    const target = rows.find(r => String(r.id) === String(id));
+    if (target) {
+      target.status = nextStatus;
+      updateStatsAndRender();
+    }
+    const { error } = await db.from('queue').update({ status: nextStatus }).eq('id', id);
+    if (error) {
+      alert(error.message);
+      load();
+    }
   }
+
+  if (b.dataset.arch) {
+    const id = b.dataset.arch;
+    rows = rows.filter(r => String(r.id) !== String(id));
+    updateStatsAndRender();
+    const { error } = await db.from('queue').update({ is_archived: true }).eq('id', id);
+    if (error) {
+      alert(error.message);
+      load();
+    }
+  }
+
   if (b.dataset.dl) {
+    const origText = b.textContent;
+    b.disabled = true;
+    b.textContent = 'Preparing...';
     const { data, error } = await db.storage.from('thesis-files').createSignedUrl(b.dataset.dl, 60, { download: true });
-    if (error) alert(error.message); else location.href = data.signedUrl;
+    b.disabled = false;
+    b.textContent = origText;
+    if (error) alert(error.message);
+    else location.href = data.signedUrl;
   }
 });
 
+/* ---------- Serve Next One-Click Workflow ---------- */
+$('serveNextBtn').onclick = async () => {
+  unlockAudio();
+  const currentServing = rows.find(r => r.status === 'in_progress');
+  const nextPending = rows.find(r => r.status === 'pending');
+  if (!nextPending) return;
+
+  if (currentServing) currentServing.status = 'done';
+  nextPending.status = 'in_progress';
+  updateStatsAndRender();
+
+  if (currentServing) {
+    await db.from('queue').update({ status: 'done' }).eq('id', currentServing.id);
+  }
+  const { error } = await db.from('queue').update({ status: 'in_progress' }).eq('id', nextPending.id);
+  if (error) {
+    alert(error.message);
+    load();
+  }
+};
+
+/* ---------- Bulk Archive ---------- */
 async function archive(onlyDone) {
   if (!confirm(onlyDone ? 'Archive all DONE entries?' : 'Clear the WHOLE public list? Entries are archived, not deleted.')) return;
   let q = db.from('queue').update({ is_archived: true }).eq('is_archived', false);
@@ -322,9 +530,20 @@ async function archive(onlyDone) {
 }
 $('archDone').onclick = () => archive(true);
 $('clearAll').onclick = () => archive(false);
-$('refresh').onclick = load;
+$('refresh').onclick = () => { unlockAudio(); load(); };
+$('dismissAlert').onclick = () => $('newAlert').classList.add('hidden');
 
-db.channel('admin-live').on('postgres_changes', { event: '*', schema: 'public', table: 'queue' }, load).subscribe();
+/* ---------- Realtime Subscription + New Order Chime ---------- */
+db.channel('admin-live')
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'queue' }, (payload) => {
+    if (payload && payload.eventType === 'INSERT' && payload.new) {
+      playChime();
+      $('newAlertText').textContent = `New submission: #${payload.new.queue_no} · ${payload.new.service || 'Thesis Format & Style'}`;
+      $('newAlert').classList.remove('hidden');
+    }
+    load();
+  })
+  .subscribe();
 </script>
 </body>
 </html>
